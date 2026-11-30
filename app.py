@@ -21,13 +21,15 @@ def toss_coin(n):
     mean = None
     outcome_no = 0
     outcome_1_count = 0
+    mean = [0.5]
 
     for r in trial_outcomes:
         outcome_no +=1
         if r == 1:
             outcome_1_count += 1
         mean = outcome_1_count / outcome_no
-        chart.add_rows([mean])
+        means.append(mean)
+        chart.add_rows(means)
         time.sleep(0.05)
 
     return mean

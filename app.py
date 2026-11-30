@@ -3,7 +3,6 @@ import scipy.stats
 import streamlit as st
 import time
 
-# estas são variáveis persistentes preservadas à medida que o Streamlin executa novamente esse script
 if 'experiment_no' not in st.session_state:
     st.session_state['experiment_no'] = 0
 
@@ -12,7 +11,9 @@ if 'df_experiment_results' not in st.session_state:
 
 st.header('Jogando uma moeda')
 
-chart = st.line_chart([0.5])
+chart = st.empty()
+chart.line_chart([0.5])
+
 
 def toss_coin(n):
 
@@ -21,18 +22,19 @@ def toss_coin(n):
     mean = None
     outcome_no = 0
     outcome_1_count = 0
-    mean = [0.5]
+    means = [0.5]
 
     for r in trial_outcomes:
-        outcome_no +=1
+        outcome_no += 1
         if r == 1:
             outcome_1_count += 1
         mean = outcome_1_count / outcome_no
         means.append(mean)
-        chart.add_rows(means)
+        chart.line_chart(means)
         time.sleep(0.05)
 
     return mean
+
 
 number_of_trials = st.slider('Número de tentativas?', 1, 1000, 10)
 start_button = st.button('Executar')
